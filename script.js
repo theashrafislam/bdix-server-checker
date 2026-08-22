@@ -13,24 +13,24 @@ const API_URL =
 
 const servers = [
     {
-        name: "Google",
+        name: "নেক্সট যে এস দেখলে আপনি পাগল হয়ে জাবেন।",
         type: "Internet",
-        url: "https://google.com"
+        url: "http://172.16.50.4"
     },
     {
-        name: "My FTP Server",
+        name: "Hello Ashraful",
         type: "FTP",
-        url: "http://103.91.144.230/"
+        url: "https://server3.ftpbd.net"
     },
     {
-        name: "Facebook",
+        name: "khela holo code ar khela",
         type: "Social",
-        url: "https://facebook.com"
+        url: "http://103.96.104.6"
     },
     {
         name: "Unknow",
         type: "FTP",
-        url: "http://fs.ebox.live/"
+        url: "https://ctgmovies.com"
     }
 ];
 
