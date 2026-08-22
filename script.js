@@ -30,7 +30,7 @@ const servers = [
     {
         name: "Unknow",
         type: "FTP",
-        url: "https://ctgmovies.com"
+        url: "http://ctgmovies.com"
     }
 ];
 

@@ -114,11 +114,11 @@
         .card {
             width: 100%;
 
-            background: #1e293b;
+            background: #172033;
 
-            border: 1px solid #334155;
+            border: 1px solid #2b3850;
 
-            border-radius: 14px;
+            border-radius: 10px;
 
             padding:
                 clamp(15px, 3vw, 25px);
@@ -223,7 +223,7 @@
 
             background: #0f172a;
 
-            border: 1px solid #334155;
+            border: 1px solid #2b3850;
 
             text-align: left;
         }
@@ -365,7 +365,7 @@
 
             background: #0b1220;
 
-            border: 1px solid #334155;
+            border: 1px solid #2b3850;
         }
 
         .progress {
@@ -404,11 +404,11 @@
         .stat-box {
             min-width: 0;
 
-            background: #1e293b;
+            background: #172033;
 
-            border: 1px solid #334155;
+            border: 1px solid #2b3850;
 
-            border-radius: 12px;
+            border-radius: 10px;
 
             padding:
                 clamp(13px, 2.5vw, 19px);
@@ -742,6 +742,8 @@
 
         /* ==================================================
            MOBILE
+           Tables become clean information cards.
+           No horizontal scrolling on phones.
         ================================================== */
 
         @media (max-width: 600px) {
@@ -768,7 +770,7 @@
 
 
             .card {
-                border-radius: 11px;
+                border-radius: 9px;
 
                 padding: 14px;
 
@@ -838,15 +840,171 @@
             }
 
 
-            table {
-                min-width: 650px;
+            /* Remove table scrolling on mobile */
+            .table-wrapper {
+                overflow: visible;
+                width: 100%;
             }
 
 
-            th,
-            td {
-                padding:
-                    10px 11px;
+            table {
+                width: 100%;
+                min-width: 0;
+                display: block;
+                border-collapse: separate;
+            }
+
+
+            table thead {
+                display: none;
+            }
+
+
+            table tbody {
+                display: block;
+                width: 100%;
+            }
+
+
+            table tbody tr {
+                display: block;
+                width: 100%;
+                margin-bottom: 12px;
+                padding: 12px;
+                background: #0f172a;
+                border: 1px solid #2b3850;
+                border-radius: 10px;
+            }
+
+
+            table tbody tr:last-child {
+                margin-bottom: 0;
+            }
+
+
+            table tbody td {
+                display: flex;
+                align-items: flex-start;
+                justify-content: space-between;
+                gap: 12px;
+                width: 100%;
+                padding: 8px 0;
+                border-bottom: 1px solid #243244;
+                white-space: normal;
+                text-align: right;
+                line-height: 1.45;
+            }
+
+
+            table tbody td:first-child {
+                padding-top: 0;
+            }
+
+
+            table tbody td:last-child {
+                padding-bottom: 0;
+                border-bottom: none;
+            }
+
+
+            /* Mobile labels */
+            table tbody td::before {
+                flex: 0 0 92px;
+                color: #94a3b8;
+                font-size: 11px;
+                font-weight: 700;
+                text-align: left;
+                text-transform: uppercase;
+                letter-spacing: 0.3px;
+            }
+
+
+            /* Passed table labels */
+            #passedTable td:nth-child(1)::before {
+                content: "#";
+            }
+
+            #passedTable td:nth-child(2)::before {
+                content: "Server";
+            }
+
+            #passedTable td:nth-child(3)::before {
+                content: "Status";
+            }
+
+            #passedTable td:nth-child(4)::before {
+                content: "Response";
+            }
+
+            #passedTable td:nth-child(5)::before {
+                content: "Action";
+            }
+
+
+            /* Failed table labels */
+            #failedTable td:nth-child(1)::before {
+                content: "#";
+            }
+
+            #failedTable td:nth-child(2)::before {
+                content: "Server";
+            }
+
+            #failedTable td:nth-child(3)::before {
+                content: "Status";
+            }
+
+            #failedTable td:nth-child(4)::before {
+                content: "Reason";
+            }
+
+            #failedTable td:nth-child(5)::before {
+                content: "Action";
+            }
+
+
+            /* Keep empty state centered */
+            table tbody td.empty {
+                display: block;
+                width: 100%;
+                padding: 12px 0;
+                border: none;
+                text-align: center;
+            }
+
+
+            table tbody td.empty::before {
+                display: none;
+            }
+
+
+            .server-name {
+                max-width: 62%;
+                overflow-wrap: anywhere;
+                text-align: right;
+            }
+
+
+            .server-type {
+                text-align: right;
+            }
+
+
+            .server-url {
+                max-width: 62%;
+                overflow-wrap: anywhere;
+                white-space: normal;
+                text-align: right;
+            }
+
+
+            .status {
+                flex: 0 0 auto;
+            }
+
+
+            .view-btn {
+                flex: 0 0 auto;
             }
         }
 
@@ -906,7 +1064,363 @@
             .current-server-url {
                 font-size: 11px;
             }
+
+
+            table tbody tr {
+                padding: 10px;
+            }
+
+
+            table tbody td {
+                gap: 8px;
+                font-size: 13px;
+            }
+
+
+            table tbody td::before {
+                flex-basis: 78px;
+                font-size: 10px;
+            }
+
+
+            .server-name,
+            .server-url {
+                max-width: 58%;
+            }
         }
+
+        /* ==================================================
+           SIMPLE / CLEAR PROTOTYPE POLISH
+        ================================================== */
+
+        .container {
+            max-width: 1100px;
+        }
+
+        .header h1 {
+            letter-spacing: -0.4px;
+        }
+
+        .card,
+        .stat-box {
+            box-shadow: none;
+        }
+
+        .test-box p {
+            margin-bottom: 16px;
+        }
+
+        .live-check {
+            background: #111a2b;
+        }
+
+        .progress-bar {
+            height: 10px;
+        }
+
+        .stats {
+            gap: 10px;
+        }
+
+        .stat-box h3 {
+            text-transform: none;
+        }
+
+        .result-title {
+            font-size: 20px;
+        }
+
+        .table-wrapper {
+            border: 0;
+        }
+
+        table th,
+        table td {
+            padding: 11px 12px;
+        }
+
+        .view-btn {
+            padding: 7px 12px;
+        }
+
+        @media (max-width: 600px) {
+            .header h1 {
+                font-size: 24px;
+            }
+
+            .header p {
+                max-width: 330px;
+                margin-left: auto;
+                margin-right: auto;
+            }
+
+            .stats {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .result-title {
+                font-size: 18px;
+            }
+
+            table tbody tr {
+                padding: 11px;
+                background: #111a2b;
+                box-shadow: none;
+            }
+
+            table tbody td {
+                padding: 7px 0;
+            }
+
+            .server-name {
+                font-size: 13px;
+            }
+
+            .server-url {
+                font-size: 11px;
+            }
+        }
+
+    
+        /* ==================================================
+           DESKTOP RESULT TABLE POLISH
+        ================================================== */
+
+        @media (min-width: 701px) {
+
+            table {
+                border-collapse: separate;
+                border-spacing: 0;
+                overflow: hidden;
+                border: 1px solid #2b3850;
+                border-radius: 9px;
+            }
+
+            table th {
+                background: #111a2b;
+                padding: 12px 13px;
+            }
+
+            table td {
+                padding: 12px 13px;
+            }
+
+            tbody tr:last-child td {
+                border-bottom: 0;
+            }
+
+            .server-name {
+                font-size: 14px;
+            }
+
+            .server-type {
+                font-size: 11px;
+            }
+
+            .server-url {
+                font-size: 11px;
+            }
+        }
+
+    
+        /* ==================================================
+           MOBILE / TABLET — CARD UI
+           Desktop table remains unchanged.
+        ================================================== */
+
+        @media (max-width: 700px) {
+
+            .table-wrapper {
+                overflow: visible;
+            }
+
+            table {
+                display: block;
+                width: 100%;
+                min-width: 0;
+                border: 0;
+                border-radius: 0;
+            }
+
+            table thead {
+                display: none;
+            }
+
+            table tbody {
+                display: grid;
+                gap: 10px;
+                width: 100%;
+            }
+
+            table tbody tr {
+                display: block;
+                width: 100%;
+                margin: 0;
+                padding: 0;
+                overflow: hidden;
+                background: #111a2b;
+                border: 1px solid #2b3850;
+                border-radius: 10px;
+            }
+
+            table tbody td {
+                display: block;
+                width: 100%;
+                padding: 0;
+                border: 0;
+                white-space: normal;
+                text-align: left;
+            }
+
+            /* Hide the technical row number on the card */
+            table tbody td:nth-child(1) {
+                display: none;
+            }
+
+            /* Server header */
+            table tbody td:nth-child(2) {
+                padding: 13px 13px 11px;
+                border-bottom: 1px solid #26344a;
+            }
+
+            table tbody td:nth-child(2) .server-name {
+                display: block;
+                max-width: 100%;
+                font-size: 14px;
+                line-height: 1.35;
+                text-align: left;
+                overflow-wrap: anywhere;
+            }
+
+            table tbody td:nth-child(2) .server-type {
+                display: block;
+                margin-top: 3px;
+                font-size: 10px;
+                text-align: left;
+            }
+
+            table tbody td:nth-child(2) .server-url {
+                display: block;
+                max-width: 100%;
+                margin-top: 5px;
+                font-size: 10px;
+                line-height: 1.35;
+                text-align: left;
+                white-space: normal;
+                overflow-wrap: anywhere;
+            }
+
+            /* Status / metric row */
+            table tbody td:nth-child(3),
+            table tbody td:nth-child(4) {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                gap: 12px;
+                min-height: 38px;
+                padding: 8px 13px;
+                border-bottom: 1px solid #26344a;
+            }
+
+            table tbody td:nth-child(3)::before,
+            table tbody td:nth-child(4)::before {
+                color: #64748b;
+                font-size: 10px;
+                font-weight: 700;
+                letter-spacing: .35px;
+                text-transform: uppercase;
+            }
+
+            #passedTable td:nth-child(3)::before,
+            #failedTable td:nth-child(3)::before {
+                content: "Status";
+            }
+
+            #passedTable td:nth-child(4)::before {
+                content: "Response";
+            }
+
+            #failedTable td:nth-child(4)::before {
+                content: "Reason";
+            }
+
+            table tbody td:nth-child(3) .status {
+                margin-left: auto;
+            }
+
+            /* Action row */
+            table tbody td:nth-child(5) {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                gap: 12px;
+                min-height: 46px;
+                padding: 8px 13px;
+            }
+
+            table tbody td:nth-child(5)::before {
+                content: "Details";
+                color: #64748b;
+                font-size: 10px;
+                font-weight: 700;
+                letter-spacing: .35px;
+                text-transform: uppercase;
+            }
+
+            .view-btn {
+                min-height: 30px;
+                padding: 6px 12px;
+                font-size: 11px;
+            }
+
+            /* Empty state */
+            table tbody td.empty {
+                display: block;
+                padding: 22px 12px;
+                text-align: center;
+                border: 0;
+            }
+
+            table tbody td.empty::before {
+                display: none;
+            }
+
+            /* Small result count-style visual cue */
+            .result-title {
+                margin-bottom: 12px;
+            }
+
+            .result-title::after {
+                content: "Live";
+                display: inline-flex;
+                align-items: center;
+                min-height: 22px;
+                padding: 3px 8px;
+                border: 1px solid #2b3850;
+                border-radius: 20px;
+                color: #94a3b8;
+                font-size: 10px;
+                font-weight: 600;
+            }
+        }
+
+        @media (max-width: 380px) {
+            table tbody td:nth-child(2) {
+                padding: 12px;
+            }
+
+            table tbody td:nth-child(3),
+            table tbody td:nth-child(4) {
+                padding-left: 12px;
+                padding-right: 12px;
+            }
+
+            table tbody td:nth-child(5) {
+                padding-left: 12px;
+                padding-right: 12px;
+            }
+        }
+
     </style>
 </head>
 
@@ -927,8 +1441,7 @@
             </h1>
 
             <p>
-                Check which BDIX servers are accessible
-                from your current internet connection.
+                Quickly check which BDIX servers are online.
             </p>
 
         </header>
