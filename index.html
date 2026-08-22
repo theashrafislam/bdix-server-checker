@@ -4,20 +4,22 @@
 <head>
     <meta charset="UTF-8">
 
-    <meta
-        name="viewport"
-        content="width=device-width, initial-scale=1.0"
-    >
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <meta
-        name="theme-color"
-        content="#0f172a"
-    >
+    <meta name="description" content="Check BDIX server status, accessibility and response time quickly and easily.">
 
-    <title>BDIX Server Checker</title>
+    <meta name="robots" content="index, follow">
+
+    <title>BDIX Server Checker - Check Server Status</title>
+
+    <link
+    rel="icon"
+    type="image/png"
+    href="https://icons.iconarchive.com/icons/fixicon/paradise/128/network-server-icon.png"
+>
+
 
     <style>
-
         /* ==================================================
            RESET
         ================================================== */
@@ -48,8 +50,7 @@
             color: #e2e8f0;
 
             padding:
-                clamp(14px, 3vw, 30px)
-                10px;
+                clamp(14px, 3vw, 30px) 10px;
         }
 
         button {
@@ -375,11 +376,9 @@
             border-radius: 30px;
 
             background:
-                linear-gradient(
-                    90deg,
+                linear-gradient(90deg,
                     #0284c7,
-                    #38bdf8
-                );
+                    #38bdf8);
 
             transition:
                 width 0.25s ease;
@@ -394,10 +393,8 @@
             display: grid;
 
             grid-template-columns:
-                repeat(
-                    4,
-                    minmax(0, 1fr)
-                );
+                repeat(4,
+                    minmax(0, 1fr));
 
             gap: 14px;
 
@@ -528,12 +525,10 @@
 
         tbody tr:hover {
             background:
-                rgba(
+                rgba(255,
                     255,
                     255,
-                    255,
-                    0.025
-                );
+                    0.025);
         }
 
 
@@ -605,24 +600,20 @@
             color: #22c55e;
 
             background:
-                rgba(
-                    34,
+                rgba(34,
                     197,
                     94,
-                    0.14
-                );
+                    0.14);
         }
 
         .status-failed {
             color: #ef4444;
 
             background:
-                rgba(
-                    239,
+                rgba(239,
                     68,
                     68,
-                    0.14
-                );
+                    0.14);
         }
 
 
@@ -692,21 +683,16 @@
             color: #fecaca;
 
             background:
-                rgba(
-                    239,
+                rgba(239,
                     68,
                     68,
-                    0.10
-                );
+                    0.10);
 
             border:
-                1px solid
-                rgba(
-                    239,
+                1px solid rgba(239,
                     68,
                     68,
-                    0.25
-                );
+                    0.25);
 
             font-size: 13px;
 
@@ -748,10 +734,8 @@
 
             .stats {
                 grid-template-columns:
-                    repeat(
-                        2,
-                        minmax(0, 1fr)
-                    );
+                    repeat(2,
+                        minmax(0, 1fr));
             }
         }
 
@@ -923,7 +907,6 @@
                 font-size: 11px;
             }
         }
-
     </style>
 </head>
 
@@ -968,11 +951,7 @@
                 </p>
 
 
-                <button
-                    id="startBtn"
-                    class="primary"
-                    type="button"
-                >
+                <button id="startBtn" class="primary" type="button">
                     Test Servers
                 </button>
 
@@ -983,10 +962,7 @@
                  LIVE CURRENT SERVER
             ================================================== -->
 
-            <div
-                id="liveCheck"
-                class="live-check"
-            >
+            <div id="liveCheck" class="live-check">
 
                 <div class="live-title">
 
@@ -1001,18 +977,12 @@
 
                 <div class="current-server">
 
-                    <div
-                        id="currentServerName"
-                        class="current-server-name"
-                    >
+                    <div id="currentServerName" class="current-server-name">
                         Waiting...
                     </div>
 
 
-                    <div
-                        id="currentServerUrl"
-                        class="current-server-url"
-                    >
+                    <div id="currentServerUrl" class="current-server-url">
                         -
                     </div>
 
@@ -1029,18 +999,12 @@
 
                 <div class="progress-info">
 
-                    <div
-                        id="progressText"
-                        class="progress-info-left"
-                    >
+                    <div id="progressText" class="progress-info-left">
                         Ready to test
                     </div>
 
 
-                    <div
-                        id="progressPercent"
-                        class="progress-info-right"
-                    >
+                    <div id="progressPercent" class="progress-info-right">
                         0%
                     </div>
 
@@ -1049,10 +1013,7 @@
 
                 <div class="progress-bar">
 
-                    <div
-                        id="progressBar"
-                        class="progress"
-                    ></div>
+                    <div id="progressBar" class="progress"></div>
 
                 </div>
 
@@ -1063,10 +1024,7 @@
                  ERROR
             ================================================== -->
 
-            <div
-                id="errorMessage"
-                class="error-message"
-            ></div>
+            <div id="errorMessage" class="error-message"></div>
 
         </section>
 
@@ -1086,10 +1044,7 @@
                     Total Servers
                 </h3>
 
-                <div
-                    id="totalCount"
-                    class="number total"
-                >
+                <div id="totalCount" class="number total">
                     0
                 </div>
 
@@ -1104,10 +1059,7 @@
                     Passed
                 </h3>
 
-                <div
-                    id="passedCount"
-                    class="number passed"
-                >
+                <div id="passedCount" class="number passed">
                     0
                 </div>
 
@@ -1122,10 +1074,7 @@
                     Failed
                 </h3>
 
-                <div
-                    id="failedCount"
-                    class="number failed"
-                >
+                <div id="failedCount" class="number failed">
                     0
                 </div>
 
@@ -1140,10 +1089,7 @@
                     Pending
                 </h3>
 
-                <div
-                    id="pendingCount"
-                    class="number pending"
-                >
+                <div id="pendingCount" class="number pending">
                     0
                 </div>
 
@@ -1158,9 +1104,7 @@
 
         <section class="card">
 
-            <h2
-                class="result-title passed"
-            >
+            <h2 class="result-title passed">
                 Passed Servers
             </h2>
 
@@ -1202,10 +1146,7 @@
 
                         <tr>
 
-                            <td
-                                colspan="5"
-                                class="empty"
-                            >
+                            <td colspan="5" class="empty">
                                 No passed servers yet.
                             </td>
 
@@ -1226,9 +1167,7 @@
 
         <section class="card">
 
-            <h2
-                class="result-title failed"
-            >
+            <h2 class="result-title failed">
                 Failed Servers
             </h2>
 
@@ -1270,10 +1209,7 @@
 
                         <tr>
 
-                            <td
-                                colspan="5"
-                                class="empty"
-                            >
+                            <td colspan="5" class="empty">
                                 No failed servers yet.
                             </td>
 
