@@ -1,0 +1,1312 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <meta
+        name="theme-color"
+        content="#0f172a"
+    >
+
+    <title>BDIX Server Checker</title>
+
+    <style>
+
+        /* ==================================================
+           RESET
+        ================================================== */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            width: 100%;
+            overflow-x: hidden;
+        }
+
+        body {
+            width: 100%;
+            min-height: 100vh;
+
+            overflow-x: hidden;
+
+            font-family:
+                Arial,
+                Helvetica,
+                sans-serif;
+
+            background: #0f172a;
+            color: #e2e8f0;
+
+            padding:
+                clamp(14px, 3vw, 30px)
+                10px;
+        }
+
+        button {
+            font: inherit;
+        }
+
+
+        /* ==================================================
+           MAIN CONTAINER
+        ================================================== */
+
+        .container {
+            width: min(100%, 1200px);
+
+            margin: 0 auto;
+        }
+
+
+        /* ==================================================
+           HEADER
+        ================================================== */
+
+        .header {
+            text-align: center;
+
+            margin-bottom:
+                clamp(18px, 4vw, 30px);
+        }
+
+        .header h1 {
+            color: #38bdf8;
+
+            font-size:
+                clamp(24px, 5vw, 34px);
+
+            line-height: 1.2;
+
+            margin-bottom: 10px;
+
+            overflow-wrap: anywhere;
+        }
+
+        .header p {
+            color: #94a3b8;
+
+            font-size:
+                clamp(13px, 2vw, 16px);
+
+            line-height: 1.6;
+
+            max-width: 700px;
+
+            margin: 0 auto;
+        }
+
+
+        /* ==================================================
+           CARD
+        ================================================== */
+
+        .card {
+            width: 100%;
+
+            background: #1e293b;
+
+            border: 1px solid #334155;
+
+            border-radius: 14px;
+
+            padding:
+                clamp(15px, 3vw, 25px);
+
+            margin-bottom: 18px;
+        }
+
+
+        /* ==================================================
+           TEST BOX
+        ================================================== */
+
+        .test-box {
+            text-align: center;
+        }
+
+        .test-box h2 {
+            font-size:
+                clamp(19px, 3vw, 24px);
+
+            line-height: 1.3;
+
+            margin-bottom: 9px;
+        }
+
+        .test-box p {
+            color: #94a3b8;
+
+            font-size: 14px;
+
+            line-height: 1.6;
+
+            margin-bottom: 20px;
+        }
+
+
+        /* ==================================================
+           PRIMARY BUTTON
+        ================================================== */
+
+        .primary {
+            width: auto;
+
+            min-height: 46px;
+
+            border: none;
+
+            border-radius: 8px;
+
+            padding:
+                12px 28px;
+
+            background: #0284c7;
+
+            color: white;
+
+            font-size: 16px;
+
+            font-weight: 700;
+
+            cursor: pointer;
+
+            transition:
+                background 0.2s ease,
+                transform 0.2s ease,
+                opacity 0.2s ease;
+
+            touch-action: manipulation;
+        }
+
+        .primary:hover {
+            background: #0369a1;
+
+            transform: translateY(-1px);
+        }
+
+        .primary:active {
+            transform: translateY(0);
+        }
+
+        .primary:disabled {
+            opacity: 0.55;
+
+            cursor: not-allowed;
+
+            transform: none;
+        }
+
+
+        /* ==================================================
+           LIVE CHECKING BOX
+        ================================================== */
+
+        .live-check {
+            display: none;
+
+            margin-top: 24px;
+
+            padding: 16px;
+
+            border-radius: 10px;
+
+            background: #0f172a;
+
+            border: 1px solid #334155;
+
+            text-align: left;
+        }
+
+        .live-check.active {
+            display: block;
+        }
+
+
+        .live-title {
+            display: flex;
+
+            align-items: center;
+
+            gap: 8px;
+
+            color: #38bdf8;
+
+            font-size: 13px;
+
+            font-weight: 700;
+
+            margin-bottom: 10px;
+        }
+
+
+        .live-dot {
+            width: 9px;
+            height: 9px;
+
+            flex: 0 0 auto;
+
+            border-radius: 50%;
+
+            background: #38bdf8;
+
+            animation:
+                pulse 1s infinite;
+        }
+
+        @keyframes pulse {
+
+            0% {
+                opacity: 1;
+                transform: scale(1);
+            }
+
+            50% {
+                opacity: 0.35;
+                transform: scale(0.75);
+            }
+
+            100% {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+
+        .current-server {
+            min-width: 0;
+        }
+
+        .current-server-name {
+            color: #f8fafc;
+
+            font-size:
+                clamp(16px, 3vw, 19px);
+
+            font-weight: 700;
+
+            line-height: 1.4;
+
+            overflow-wrap: anywhere;
+        }
+
+        .current-server-url {
+            color: #64748b;
+
+            font-size: 12px;
+
+            line-height: 1.5;
+
+            margin-top: 4px;
+
+            word-break: break-all;
+        }
+
+
+        /* ==================================================
+           PROGRESS
+        ================================================== */
+
+        .progress-container {
+            margin-top: 22px;
+        }
+
+        .progress-info {
+            display: flex;
+
+            align-items: center;
+
+            justify-content: space-between;
+
+            gap: 12px;
+
+            margin-bottom: 9px;
+
+            color: #cbd5e1;
+
+            font-size: 13px;
+
+            line-height: 1.4;
+        }
+
+        .progress-info-left {
+            min-width: 0;
+
+            overflow-wrap: anywhere;
+        }
+
+        .progress-info-right {
+            flex: 0 0 auto;
+
+            font-weight: 700;
+
+            color: #38bdf8;
+        }
+
+
+        .progress-bar {
+            width: 100%;
+
+            height: 14px;
+
+            overflow: hidden;
+
+            border-radius: 30px;
+
+            background: #0b1220;
+
+            border: 1px solid #334155;
+        }
+
+        .progress {
+            width: 0%;
+
+            height: 100%;
+
+            border-radius: 30px;
+
+            background:
+                linear-gradient(
+                    90deg,
+                    #0284c7,
+                    #38bdf8
+                );
+
+            transition:
+                width 0.25s ease;
+        }
+
+
+        /* ==================================================
+           STATS
+        ================================================== */
+
+        .stats {
+            display: grid;
+
+            grid-template-columns:
+                repeat(
+                    4,
+                    minmax(0, 1fr)
+                );
+
+            gap: 14px;
+
+            margin-bottom: 18px;
+        }
+
+        .stat-box {
+            min-width: 0;
+
+            background: #1e293b;
+
+            border: 1px solid #334155;
+
+            border-radius: 12px;
+
+            padding:
+                clamp(13px, 2.5vw, 19px);
+        }
+
+        .stat-box h3 {
+            color: #94a3b8;
+
+            font-size: 13px;
+
+            line-height: 1.4;
+
+            margin-bottom: 7px;
+        }
+
+        .number {
+            font-size:
+                clamp(24px, 4vw, 30px);
+
+            font-weight: 700;
+
+            line-height: 1.1;
+        }
+
+        .total {
+            color: #38bdf8;
+        }
+
+        .passed {
+            color: #22c55e;
+        }
+
+        .failed {
+            color: #ef4444;
+        }
+
+        .pending {
+            color: #facc15;
+        }
+
+
+        /* ==================================================
+           RESULT TITLE
+        ================================================== */
+
+        .result-title {
+            font-size:
+                clamp(18px, 3vw, 22px);
+
+            line-height: 1.3;
+
+            margin-bottom: 14px;
+        }
+
+
+        /* ==================================================
+           TABLE WRAPPER
+        ================================================== */
+
+        .table-wrapper {
+            width: 100%;
+
+            overflow-x: auto;
+            overflow-y: hidden;
+
+            -webkit-overflow-scrolling: touch;
+
+            border-radius: 8px;
+        }
+
+
+        /* ==================================================
+           TABLE
+        ================================================== */
+
+        table {
+            width: 100%;
+
+            min-width: 680px;
+
+            border-collapse: collapse;
+        }
+
+        th,
+        td {
+            padding:
+                12px 14px;
+
+            text-align: left;
+
+            border-bottom:
+                1px solid #334155;
+
+            white-space: nowrap;
+
+            vertical-align: middle;
+        }
+
+        th {
+            background: #0f172a;
+
+            color: #94a3b8;
+
+            font-size: 13px;
+
+            font-weight: 600;
+        }
+
+        td {
+            color: #e2e8f0;
+
+            font-size: 14px;
+        }
+
+        tbody tr:hover {
+            background:
+                rgba(
+                    255,
+                    255,
+                    255,
+                    0.025
+                );
+        }
+
+
+        /* ==================================================
+           SERVER INFO
+        ================================================== */
+
+        .server-name {
+            color: #f8fafc;
+
+            font-weight: 700;
+
+            line-height: 1.4;
+        }
+
+        .server-type {
+            display: inline-block;
+
+            margin-top: 3px;
+
+            color: #94a3b8;
+
+            font-size: 12px;
+        }
+
+        .server-url {
+            display: block;
+
+            max-width: 420px;
+
+            margin-top: 4px;
+
+            color: #64748b;
+
+            font-size: 12px;
+
+            overflow: hidden;
+
+            text-overflow: ellipsis;
+        }
+
+
+        /* ==================================================
+           STATUS BADGES
+        ================================================== */
+
+        .status {
+            display: inline-flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            min-width: 62px;
+
+            padding:
+                5px 10px;
+
+            border-radius: 20px;
+
+            font-size: 11px;
+
+            font-weight: 700;
+
+            white-space: nowrap;
+        }
+
+        .status-passed {
+            color: #22c55e;
+
+            background:
+                rgba(
+                    34,
+                    197,
+                    94,
+                    0.14
+                );
+        }
+
+        .status-failed {
+            color: #ef4444;
+
+            background:
+                rgba(
+                    239,
+                    68,
+                    68,
+                    0.14
+                );
+        }
+
+
+        /* ==================================================
+           VIEW BUTTON
+        ================================================== */
+
+        .view-btn {
+            min-height: 34px;
+
+            border: none;
+
+            border-radius: 6px;
+
+            padding:
+                7px 13px;
+
+            background: #0284c7;
+
+            color: white;
+
+            font-size: 12px;
+
+            font-weight: 700;
+
+            cursor: pointer;
+
+            touch-action: manipulation;
+        }
+
+        .view-btn:hover {
+            background: #0369a1;
+        }
+
+
+        /* ==================================================
+           EMPTY
+        ================================================== */
+
+        .empty {
+            text-align: center;
+
+            padding:
+                28px 15px;
+
+            color: #64748b;
+
+            white-space: normal;
+
+            line-height: 1.6;
+        }
+
+
+        /* ==================================================
+           ERROR
+        ================================================== */
+
+        .error-message {
+            display: none;
+
+            margin-top: 16px;
+
+            padding: 12px 14px;
+
+            border-radius: 8px;
+
+            color: #fecaca;
+
+            background:
+                rgba(
+                    239,
+                    68,
+                    68,
+                    0.10
+                );
+
+            border:
+                1px solid
+                rgba(
+                    239,
+                    68,
+                    68,
+                    0.25
+                );
+
+            font-size: 13px;
+
+            line-height: 1.5;
+
+            text-align: left;
+
+            word-break: break-word;
+        }
+
+        .error-message.show {
+            display: block;
+        }
+
+
+        /* ==================================================
+           FOOTER
+        ================================================== */
+
+        footer {
+            padding:
+                8px 5px 2px;
+
+            text-align: center;
+
+            color: #64748b;
+
+            font-size: 13px;
+
+            line-height: 1.5;
+        }
+
+
+        /* ==================================================
+           TABLET
+        ================================================== */
+
+        @media (max-width: 900px) {
+
+            .stats {
+                grid-template-columns:
+                    repeat(
+                        2,
+                        minmax(0, 1fr)
+                    );
+            }
+        }
+
+
+        /* ==================================================
+           MOBILE
+        ================================================== */
+
+        @media (max-width: 600px) {
+
+            body {
+                padding:
+                    12px 8px;
+            }
+
+
+            .header {
+                margin-bottom: 18px;
+            }
+
+
+            .header h1 {
+                font-size: 25px;
+            }
+
+
+            .header p {
+                font-size: 13px;
+            }
+
+
+            .card {
+                border-radius: 11px;
+
+                padding: 14px;
+
+                margin-bottom: 14px;
+            }
+
+
+            .test-box h2 {
+                font-size: 19px;
+            }
+
+
+            .test-box p {
+                font-size: 13px;
+
+                margin-bottom: 16px;
+            }
+
+
+            .primary {
+                width: 100%;
+
+                min-height: 48px;
+            }
+
+
+            .live-check {
+                padding: 13px;
+
+                margin-top: 18px;
+            }
+
+
+            .progress-info {
+                align-items: flex-start;
+
+                flex-direction: column;
+
+                gap: 5px;
+            }
+
+
+            .stats {
+                gap: 9px;
+
+                margin-bottom: 14px;
+            }
+
+
+            .stat-box {
+                padding: 13px;
+            }
+
+
+            .stat-box h3 {
+                font-size: 11px;
+            }
+
+
+            .number {
+                font-size: 24px;
+            }
+
+
+            .result-title {
+                margin-bottom: 11px;
+            }
+
+
+            table {
+                min-width: 650px;
+            }
+
+
+            th,
+            td {
+                padding:
+                    10px 11px;
+            }
+        }
+
+
+        /* ==================================================
+           SMALL PHONE
+        ================================================== */
+
+        @media (max-width: 380px) {
+
+            body {
+                padding:
+                    10px 6px;
+            }
+
+
+            .header h1 {
+                font-size: 23px;
+            }
+
+
+            .header p {
+                font-size: 12px;
+            }
+
+
+            .card {
+                padding: 12px;
+            }
+
+
+            .stats {
+                gap: 7px;
+            }
+
+
+            .stat-box {
+                padding: 11px;
+            }
+
+
+            .stat-box h3 {
+                font-size: 10px;
+            }
+
+
+            .number {
+                font-size: 22px;
+            }
+
+
+            .current-server-name {
+                font-size: 15px;
+            }
+
+
+            .current-server-url {
+                font-size: 11px;
+            }
+        }
+
+    </style>
+</head>
+
+
+<body>
+
+    <div class="container">
+
+
+        <!-- ==================================================
+             HEADER
+        ================================================== -->
+
+        <header class="header">
+
+            <h1>
+                BDIX Server Checker
+            </h1>
+
+            <p>
+                Check which BDIX servers are accessible
+                from your current internet connection.
+            </p>
+
+        </header>
+
+
+        <!-- ==================================================
+             TEST CARD
+        ================================================== -->
+
+        <section class="card">
+
+            <div class="test-box">
+
+                <h2>
+                    Server Connectivity Test
+                </h2>
+
+                <p>
+                    Click the button below to test all servers.
+                </p>
+
+
+                <button
+                    id="startBtn"
+                    class="primary"
+                    type="button"
+                >
+                    Test Servers
+                </button>
+
+            </div>
+
+
+            <!-- ==================================================
+                 LIVE CURRENT SERVER
+            ================================================== -->
+
+            <div
+                id="liveCheck"
+                class="live-check"
+            >
+
+                <div class="live-title">
+
+                    <span class="live-dot"></span>
+
+                    <span>
+                        CURRENTLY CHECKING
+                    </span>
+
+                </div>
+
+
+                <div class="current-server">
+
+                    <div
+                        id="currentServerName"
+                        class="current-server-name"
+                    >
+                        Waiting...
+                    </div>
+
+
+                    <div
+                        id="currentServerUrl"
+                        class="current-server-url"
+                    >
+                        -
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- ==================================================
+                 PROGRESS
+            ================================================== -->
+
+            <div class="progress-container">
+
+                <div class="progress-info">
+
+                    <div
+                        id="progressText"
+                        class="progress-info-left"
+                    >
+                        Ready to test
+                    </div>
+
+
+                    <div
+                        id="progressPercent"
+                        class="progress-info-right"
+                    >
+                        0%
+                    </div>
+
+                </div>
+
+
+                <div class="progress-bar">
+
+                    <div
+                        id="progressBar"
+                        class="progress"
+                    ></div>
+
+                </div>
+
+            </div>
+
+
+            <!-- ==================================================
+                 ERROR
+            ================================================== -->
+
+            <div
+                id="errorMessage"
+                class="error-message"
+            ></div>
+
+        </section>
+
+
+        <!-- ==================================================
+             STATS
+        ================================================== -->
+
+        <section class="stats">
+
+
+            <!-- TOTAL -->
+
+            <div class="stat-box">
+
+                <h3>
+                    Total Servers
+                </h3>
+
+                <div
+                    id="totalCount"
+                    class="number total"
+                >
+                    0
+                </div>
+
+            </div>
+
+
+            <!-- PASSED -->
+
+            <div class="stat-box">
+
+                <h3>
+                    Passed
+                </h3>
+
+                <div
+                    id="passedCount"
+                    class="number passed"
+                >
+                    0
+                </div>
+
+            </div>
+
+
+            <!-- FAILED -->
+
+            <div class="stat-box">
+
+                <h3>
+                    Failed
+                </h3>
+
+                <div
+                    id="failedCount"
+                    class="number failed"
+                >
+                    0
+                </div>
+
+            </div>
+
+
+            <!-- PENDING -->
+
+            <div class="stat-box">
+
+                <h3>
+                    Pending
+                </h3>
+
+                <div
+                    id="pendingCount"
+                    class="number pending"
+                >
+                    0
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ==================================================
+             PASSED SERVERS
+        ================================================== -->
+
+        <section class="card">
+
+            <h2
+                class="result-title passed"
+            >
+                Passed Servers
+            </h2>
+
+
+            <div class="table-wrapper">
+
+                <table>
+
+                    <thead>
+
+                        <tr>
+
+                            <th>
+                                #
+                            </th>
+
+                            <th>
+                                Server
+                            </th>
+
+                            <th>
+                                Status
+                            </th>
+
+                            <th>
+                                Response Time
+                            </th>
+
+                            <th>
+                                Action
+                            </th>
+
+                        </tr>
+
+                    </thead>
+
+
+                    <tbody id="passedTable">
+
+                        <tr>
+
+                            <td
+                                colspan="5"
+                                class="empty"
+                            >
+                                No passed servers yet.
+                            </td>
+
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+
+        <!-- ==================================================
+             FAILED SERVERS
+        ================================================== -->
+
+        <section class="card">
+
+            <h2
+                class="result-title failed"
+            >
+                Failed Servers
+            </h2>
+
+
+            <div class="table-wrapper">
+
+                <table>
+
+                    <thead>
+
+                        <tr>
+
+                            <th>
+                                #
+                            </th>
+
+                            <th>
+                                Server
+                            </th>
+
+                            <th>
+                                Status
+                            </th>
+
+                            <th>
+                                Reason
+                            </th>
+
+                            <th>
+                                Action
+                            </th>
+
+                        </tr>
+
+                    </thead>
+
+
+                    <tbody id="failedTable">
+
+                        <tr>
+
+                            <td
+                                colspan="5"
+                                class="empty"
+                            >
+                                No failed servers yet.
+                            </td>
+
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+
+        <!-- ==================================================
+             FOOTER
+        ================================================== -->
+
+        <footer>
+
+            BDIX Server Checker
+
+        </footer>
+
+    </div>
+
+
+    <!-- ==================================================
+         JAVASCRIPT
+    ================================================== -->
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
