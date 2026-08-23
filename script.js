@@ -30,7 +30,7 @@ const servers = [
     {
         name: "Unknow",
         type: "FTP",
-        url: "http://ctgmovies.com"
+        url: "https://ctgmovies.com"
     }
 ];
 
@@ -1303,3 +1303,9 @@ if (startBtn) {
 // ============================================================
 
 resetUI();
+
+
+
+
+
+
